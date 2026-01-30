@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff5fa2, #ff9a9e);
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  animation: fadeIn 2s ease;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#yes {
+  background: #ff2f92;
+  color: white;
+}
+
+#no {
+  background: white;
+  color: #ff2f92;
+}
+
+.kiss {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ÉCRAN BUG */
+#bugScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #8b0000;
+  z-index: 10;
+}
+
+.bug-popup {
+  position: absolute;
+  background: black;
+  color: red;
+  border: 2px solid red;
+  padding: 15px;
+  font-weight: bold;
+  animation: glitch 0.4s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(2px, 2px); }
+  100% { transform: translate(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1>Thayssia 💖<br>Veux-tu être ma Valentine ?</h1>
+  <div class="buttons">
+    <button id="yes">Oui 💕</button>
+    <button id="no">Non 🙈</button>
+  </div>
+</div>
+
+<div id="bugScreen"></div>
+
+<!-- MUSIQUES (remplace les fichiers si tu veux) -->
+<audio id="loveMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/02/28/audio_6fae3b3a68.mp3">
+</audio>
+
+<audio id="bugMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9f0d5c8e4f.mp3">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const bugScreen = document.getElementById("bugScreen");
+const loveMusic = document.getElementById("loveMusic");
+const bugMusic = document.getElementById("bugMusic");
+
+let noCount = 0;
+let yesScale = 1;
+
+loveMusic.volume = 0.4;
+loveMusic.play();
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+  yesScale += 0.3;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  noBtn.style.transform = "scale(0.9)";
+
+  if (noCount >= 3) {
+    triggerBugMode();
+  }
+});
+
+yesBtn.addEventListener("click", () => {
+  bugMusic.pause();
+  loveMusic.volume = 0.7;
+  rainKisses();
+});
+
+function triggerBugMode() {
+  document.getElementById("main").style.display = "none";
+  bugScreen.style.display = "block";
+  loveMusic.pause();
+  bugMusic.volume = 0.6;
+  bugMusic.play();
+
+  for (let i = 0; i < 12; i++) {
+    setTimeout(createBugPopup, i * 300);
+  }
+}
+
+function createBugPopup() {
+  const popup = document.createElement("div");
+  popup.className = "bug-popup";
+  popup.textContent = "⚠️ ALERTE BUG SYSTÈME ⚠️";
+  popup.style.top = Math.random() * 80 + "%";
+  popup.style.left = Math.random() * 80 + "%";
+  bugScreen.appendChild(popup);
+}
+
+function rainKisses() {
+  setInterval(() => {
+    const kiss = document.createElement("div");
+    kiss.className = "kiss";
+    kiss.textContent = "💋";
+    kiss.style.left = Math.random() * 100 + "vw";
+    kiss.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(kiss);
+    setTimeout(() => kiss.remove(), 5000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
